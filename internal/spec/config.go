@@ -135,16 +135,16 @@ type AxisConfig struct {
 	DomainOpacity *float64  `json:"domainOpacity"`
 	DomainDash    []float64 `json:"domainDash"`
 
-	Ticks       *bool    `json:"ticks"`
-	TickColor   string   `json:"tickColor"`
-	TickSize    *float64 `json:"tickSize"`
-	TickWidth   *float64 `json:"tickWidth"`
-	TickOpacity *float64 `json:"tickOpacity"`
-	TickCount   *float64 `json:"tickCount"`
-	TickMinStep *float64 `json:"tickMinStep"`
-	TickExtra   *bool    `json:"tickExtra"`
-	TickRound   *bool    `json:"tickRound"`
-	Values      AnyValue `json:"values"`
+	Ticks       *bool      `json:"ticks"`
+	TickColor   string     `json:"tickColor"`
+	TickSize    *float64   `json:"tickSize"`
+	TickWidth   *float64   `json:"tickWidth"`
+	TickOpacity *float64   `json:"tickOpacity"`
+	TickCount   *TickCount `json:"tickCount"`
+	TickMinStep *float64   `json:"tickMinStep"`
+	TickExtra   *bool      `json:"tickExtra"`
+	TickRound   *bool      `json:"tickRound"`
+	Values      AnyValue   `json:"values"`
 
 	Grid        *bool     `json:"grid"`
 	GridColor   string    `json:"gridColor"`
@@ -1103,7 +1103,7 @@ func mergeAxisConfig(dst, src *AxisConfig) {
 	if src.TickOpacity != nil {
 		dst.TickOpacity = src.TickOpacity
 	}
-	if src.TickCount != nil {
+	if src.TickCount != nil && src.TickCount.Set {
 		dst.TickCount = src.TickCount
 	}
 	if src.TickMinStep != nil {

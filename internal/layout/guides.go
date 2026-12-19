@@ -701,11 +701,16 @@ func computeAxisTicks(
 		}
 
 	case "time":
-		count := max(2, min(8, int(span/70)))
-		if ax.TickCount != nil && *ax.TickCount > 0 {
-			count = int(*ax.TickCount)
+		var times []time.Time
+		if ax.TickCount != nil && ax.TickCount.Interval != "" {
+			times = rs.timeScale.TicksInterval(ax.TickCount.Interval, ax.TickCount.Step)
+		} else {
+			count := max(2, min(8, int(span/70)))
+			if ax.TickCount != nil && ax.TickCount.Count > 0 {
+				count = int(ax.TickCount.Count)
+			}
+			times = rs.timeScale.Ticks(count)
 		}
-		times := rs.timeScale.Ticks(count)
 		tfmt := rs.timeScale.TickFormat(cmp.Or(fmtSpec, defaultTimeUnitFormat(rs.timeUnit)), timeLoc)
 		for _, t := range times {
 			pos := rs.timeScale.Scale(t)
@@ -714,8 +719,8 @@ func computeAxisTicks(
 
 	case "continuous":
 		count := max(2, min(8, int(span/45)))
-		if ax.TickCount != nil && *ax.TickCount > 0 {
-			count = int(*ax.TickCount)
+		if ax.TickCount != nil && ax.TickCount.Interval == "" && ax.TickCount.Count > 0 {
+			count = int(ax.TickCount.Count)
 		}
 		var vals []float64
 		if rs.isBinned && rs.binSpec.Step > 0 {

@@ -312,7 +312,7 @@ func buildPosScale(
 		return buildDiscretePosScale(channel, dataType, bindings, primary, scDef, rangeSpan, needsBand, isHeatmapRect, timeUnit, cfg)
 	}
 	if dataType == "temporal" {
-		return buildTemporalPosScale(channel, bindings, primary, scDef, rangeSpan, timeUnit)
+		return buildTemporalPosScale(channel, bindings, primary, scDef, rangeSpan, timeUnit, cfg)
 	}
 	return buildQuantitativePosScale(channel, bindings, primary, scDef, rangeSpan, hasZeroDefaultMark, isNormalized, isBinned, binSpec)
 }
@@ -439,6 +439,7 @@ func buildTemporalPosScale(
 	scDef *spec.ScaleDef,
 	rangeSpan [2]float64,
 	timeUnit *spec.TimeUnitDef,
+	cfg *spec.Config,
 ) (*resolvedScale, error) {
 	isUTC := false
 	if scDef != nil && scDef.Type == "utc" {
@@ -515,11 +516,20 @@ func buildTemporalPosScale(
 		}
 	}
 
+	var padding float64
+	if cfg != nil && cfg.Scale.ContinuousPadding != nil && *cfg.Scale.ContinuousPadding > 0 {
+		padding = *cfg.Scale.ContinuousPadding
+	}
+	if scDef != nil && scDef.Padding != nil {
+		padding = *scDef.Padding
+	}
+
 	opts := scale.TimeOptions{
-		UTC:    isUTC,
-		Domain: [2]time.Time{minT, maxT},
-		Range:  rangeSpan,
-		Nice:   nice,
+		UTC:     isUTC,
+		Domain:  [2]time.Time{minT, maxT},
+		Range:   rangeSpan,
+		Nice:    nice,
+		Padding: padding,
 	}
 	if scDef != nil {
 		if scDef.Clamp != nil {

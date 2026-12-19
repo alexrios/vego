@@ -553,42 +553,92 @@ func renderLineMarks(pu *preparedUnit, ss *scaleSet, cfg *spec.Config, numLoc fo
 		})
 
 		if mc.Point.Enabled {
-			ptCfg := cfg.ResolveMark("point", nil, mc.Point.Config)
-			ptSize := 36.0
-			if ptCfg.Size != nil {
-				ptSize = *ptCfg.Size
-			}
-			ptShape := cmp.Or(ptCfg.Shape, "circle")
-			ptFilled := true
-			if ptCfg.Filled != nil {
-				ptFilled = *ptCfg.Filled
-			}
-			for i, p := range pts {
-				if p.Gap {
-					continue
-				}
-				aria := ""
-				if i < len(rows) {
-					aria = buildDatumAriaLabel(rows[i], pu, numLoc, timeLoc)
-				}
-				sym := &scene.Symbol{
-					X:         p.X,
-					Y:         p.Y,
-					Shape:     ptShape,
-					Size:      ptSize,
-					Opacity:   op,
-					Class:     "mark-symbol",
-					AriaLabel: aria,
-				}
-				if ptFilled {
-					sym.Fill = cmp.Or(ptCfg.Color, stroke)
-				} else {
-					sym.Stroke = cmp.Or(ptCfg.Color, stroke)
-					sym.StrokeWidth = 1.5
-				}
-				items = append(items, sym)
+			items = append(items, renderPointOverlay(pts, rows, pu, cfg, mc.Point, stroke, op, numLoc, timeLoc)...)
+		}
+	}
+	return items
+}
+
+func renderPointOverlay(
+	pts []scene.Point,
+	rows []data.Row,
+	pu *preparedUnit,
+	cfg *spec.Config,
+	overlay spec.OverlayMarkDef,
+	seriesColor string,
+	opacity float64,
+	numLoc format.FormatLocale,
+	timeLoc format.TimeFormatLocale,
+) []scene.Item {
+	ptCfg := cfg.ResolveMark("point", nil, overlay.Config)
+	ptSize := 36.0
+	if ptCfg.Size != nil {
+		ptSize = *ptCfg.Size
+	}
+	ptShape := cmp.Or(ptCfg.Shape, "circle")
+	ptFilled := true
+	if ptCfg.Filled != nil {
+		ptFilled = *ptCfg.Filled
+	}
+
+	ptColor := cmp.Or(seriesColor, ptCfg.Color)
+	if overlay.Config != nil && overlay.Config.Color != "" {
+		ptColor = overlay.Config.Color
+	}
+
+	var fill, stroke string
+	var strokeW float64
+	if ptFilled {
+		fill = ptColor
+	} else {
+		stroke = ptColor
+		strokeW = 1.5
+	}
+	if overlay.Config != nil {
+		if overlay.Config.Fill.Set {
+			if overlay.Config.Fill.Null {
+				fill = ""
+			} else {
+				fill = overlay.Config.Fill.Value
 			}
 		}
+		if overlay.Config.Stroke.Set {
+			if overlay.Config.Stroke.Null {
+				stroke = ""
+				strokeW = 0
+			} else {
+				stroke = overlay.Config.Stroke.Value
+				if strokeW == 0 {
+					strokeW = 1.5
+				}
+			}
+		}
+		if overlay.Config.StrokeWidth != nil && stroke != "" {
+			strokeW = *overlay.Config.StrokeWidth
+		}
+	}
+
+	items := make([]scene.Item, 0, len(pts))
+	for i, p := range pts {
+		if p.Gap {
+			continue
+		}
+		aria := ""
+		if i < len(rows) {
+			aria = buildDatumAriaLabel(rows[i], pu, numLoc, timeLoc)
+		}
+		items = append(items, &scene.Symbol{
+			X:           p.X,
+			Y:           p.Y,
+			Shape:       ptShape,
+			Size:        ptSize,
+			Fill:        fill,
+			Stroke:      stroke,
+			StrokeWidth: strokeW,
+			Opacity:     opacity,
+			Class:       "mark-symbol",
+			AriaLabel:   aria,
+		})
 	}
 	return items
 }
@@ -722,6 +772,9 @@ func renderAreaMarks(pu *preparedUnit, ss *scaleSet, cfg *spec.Config, numLoc fo
 				StrokeDash:  lnCfg.StrokeDash,
 				Class:       "mark-line",
 			})
+		}
+		if mc.Point.Enabled {
+			items = append(items, renderPointOverlay(linePts, rows, pu, cfg, mc.Point, fill, op, numLoc, timeLoc)...)
 		}
 	}
 	return items

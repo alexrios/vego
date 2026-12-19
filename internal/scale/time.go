@@ -3,6 +3,7 @@ package scale
 import (
 	"math"
 	"slices"
+	"strings"
 	"time"
 
 	"github.com/alexrios/vego/internal/color"
@@ -34,6 +35,7 @@ type TimeOptions struct {
 	Clamp      bool
 	Reverse    bool
 	Round      bool
+	Padding    float64 // pixel padding inset on both ends of Range
 }
 
 // NewTime constructs a time (local) or utc scale.
@@ -54,6 +56,18 @@ func NewTime(opts TimeOptions) (*Time, error) {
 	}
 	if opts.Reverse {
 		r[0], r[1] = r[1], r[0]
+	}
+	if opts.Padding > 0 {
+		span := math.Abs(r[1] - r[0])
+		if span > 2*opts.Padding {
+			if r[1] > r[0] {
+				r[0] += opts.Padding
+				r[1] -= opts.Padding
+			} else {
+				r[0] -= opts.Padding
+				r[1] += opts.Padding
+			}
+		}
 	}
 
 	s := &Time{
@@ -315,6 +329,55 @@ func (s *Time) Ticks(count int) []time.Time {
 	}
 
 	iv := chooseTimeInterval(start, stop, count)
+	return s.ticksForInterval(start, stop, iv, reverse)
+}
+
+// TicksInterval generates calendar-aligned time ticks at a fixed interval
+// ("second", "minute", "hour", "day", "week", "month", "year") and step.
+// Step defaults to 1 if <= 0. Unknown interval names return nil.
+func (s *Time) TicksInterval(interval string, step int) []time.Time {
+	unit, ok := parseTimeUnit(interval)
+	if !ok {
+		return nil
+	}
+	if step <= 0 {
+		step = 1
+	}
+	if s.domain[0].Equal(s.domain[1]) {
+		return []time.Time{s.domain[0]}
+	}
+	reverse := s.domain[1].Before(s.domain[0])
+	start, stop := s.domain[0], s.domain[1]
+	if reverse {
+		start, stop = stop, start
+	}
+
+	iv := timeInterval{unit: unit, step: step}
+	return s.ticksForInterval(start, stop, iv, reverse)
+}
+
+func parseTimeUnit(name string) (timeUnitKind, bool) {
+	switch strings.ToLower(strings.TrimSpace(name)) {
+	case "second":
+		return unitSecond, true
+	case "minute":
+		return unitMinute, true
+	case "hour":
+		return unitHour, true
+	case "day":
+		return unitDay, true
+	case "week":
+		return unitWeek, true
+	case "month":
+		return unitMonth, true
+	case "year":
+		return unitYear, true
+	default:
+		return 0, false
+	}
+}
+
+func (s *Time) ticksForInterval(start, stop time.Time, iv timeInterval, reverse bool) []time.Time {
 	cur := ceilTime(start, iv, s.loc)
 	var ticks []time.Time
 	const maxTicks = 1000

@@ -394,3 +394,87 @@ func (a AnyValue) Decode() (any, error) {
 	}
 	return v, nil
 }
+
+// TickCount represents Vega-Lite axis.tickCount: a numeric count, a time interval
+// string ("second", "minute", "hour", "day", "week", "month", "year"), or an
+// interval object ({"interval": "month", "step": 2}).
+type TickCount struct {
+	Set      bool
+	Count    float64
+	Interval string
+	Step     int
+}
+
+func normalizeTickInterval(s string) (string, bool) {
+	norm := strings.ToLower(strings.TrimSpace(s))
+	switch norm {
+	case "second", "minute", "hour", "day", "week", "month", "year":
+		return norm, true
+	default:
+		return "", false
+	}
+}
+
+func (tc *TickCount) UnmarshalJSON(data []byte) error {
+	trimmed := bytes.TrimSpace(data)
+	if bytes.Equal(trimmed, []byte("null")) {
+		*tc = TickCount{}
+		return nil
+	}
+	if len(trimmed) > 0 && trimmed[0] == '"' {
+		var s string
+		if err := json.Unmarshal(trimmed, &s); err != nil {
+			return fmt.Errorf("invalid tickCount string: %w", err)
+		}
+		iv, ok := normalizeTickInterval(s)
+		if !ok {
+			return fmt.Errorf("unsupported tickCount interval %q", s)
+		}
+		*tc = TickCount{Set: true, Interval: iv, Step: 1}
+		return nil
+	}
+	if len(trimmed) > 0 && trimmed[0] == '{' {
+		var obj struct {
+			Interval string  `json:"interval"`
+			Step     float64 `json:"step"`
+		}
+		if err := json.Unmarshal(trimmed, &obj); err != nil {
+			return fmt.Errorf("invalid tickCount object: %w", err)
+		}
+		iv, ok := normalizeTickInterval(obj.Interval)
+		if !ok {
+			return fmt.Errorf("unsupported tickCount interval %q", obj.Interval)
+		}
+		step := int(obj.Step)
+		if step <= 0 {
+			step = 1
+		}
+		*tc = TickCount{Set: true, Interval: iv, Step: step}
+		return nil
+	}
+	var f float64
+	if err := json.Unmarshal(trimmed, &f); err != nil {
+		return fmt.Errorf("expected number, interval string, or {interval, step} object for tickCount: %w", err)
+	}
+	*tc = TickCount{Set: true, Count: f}
+	return nil
+}
+
+func (tc TickCount) MarshalJSON() ([]byte, error) {
+	if !tc.Set {
+		return []byte("null"), nil
+	}
+	if tc.Interval != "" {
+		if tc.Step > 1 {
+			return json.Marshal(struct {
+				Interval string `json:"interval"`
+				Step     int    `json:"step"`
+			}{
+				Interval: tc.Interval,
+				Step:     tc.Step,
+			})
+		}
+		return json.Marshal(tc.Interval)
+	}
+	return json.Marshal(tc.Count)
+}
