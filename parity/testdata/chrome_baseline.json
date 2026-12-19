@@ -1,0 +1,332 @@
+{
+  "00_canonical_mau": {
+    "width": 345.0,
+    "height": 277.0,
+    "text_count": 16,
+    "sample_texts": [
+      "mar/26",
+      "abr/26",
+      "mai/26",
+      "jun/26",
+      "jul/26",
+      "ago/26",
+      "0",
+      "2.000"
+    ]
+  },
+  "01_horizontal_sorted_bar": {
+    "width": 564.0,
+    "height": 306.0,
+    "text_count": 18,
+    "sample_texts": [
+      "0",
+      "500",
+      "1.000",
+      "1.500",
+      "2.000",
+      "2.500",
+      "3.000",
+      "3.500"
+    ]
+  },
+  "02_ranking_emphasis": {
+    "width": 544.0,
+    "height": 316.0,
+    "text_count": 26,
+    "sample_texts": [
+      "0",
+      "20",
+      "40",
+      "60",
+      "80",
+      "100",
+      "120",
+      "140"
+    ]
+  },
+  "03_single_series_time_line": {
+    "width": 538.0,
+    "height": 297.0,
+    "text_count": 18,
+    "sample_texts": [
+      "jan/26",
+      "fev/26",
+      "mar/26",
+      "abr/26",
+      "mai/26",
+      "jun/26",
+      "jul/26",
+      "ago/26"
+    ]
+  },
+  "04_multi_series_line_direct_labels": {
+    "width": 589.0,
+    "height": 317.0,
+    "text_count": 37,
+    "sample_texts": [
+      "mar/26",
+      "mar/26",
+      "mar/26",
+      "mar/26",
+      "mar/26",
+      "abr/26",
+      "abr/26",
+      "abr/26"
+    ]
+  },
+  "05_dumbbell_slope": {
+    "width": 589.0,
+    "height": 306.0,
+    "text_count": 24,
+    "sample_texts": [
+      "40%",
+      "45%",
+      "50%",
+      "55%",
+      "60%",
+      "65%",
+      "70%",
+      "75%"
+    ]
+  },
+  "06a_stacked_bar": {
+    "width": 648.0,
+    "height": 226.0,
+    "text_count": 19,
+    "sample_texts": [
+      "0%",
+      "10%",
+      "20%",
+      "30%",
+      "40%",
+      "50%",
+      "60%",
+      "70%"
+    ]
+  },
+  "06b_arc_donut_3slice": {
+    "width": 418.0,
+    "height": 333.0,
+    "text_count": 9,
+    "sample_texts": [
+      "B2B 56%",
+      "Direta 29%",
+      "Self 15%",
+      "B2B",
+      "Direta",
+      "Self-serve",
+      "Canal",
+      "Parcerias B2B concentram 56% da receita total"
+    ]
+  },
+  "07_stacked_area_100pct": {
+    "width": 627.0,
+    "height": 317.0,
+    "text_count": 35,
+    "sample_texts": [
+      "mar/26",
+      "mar/26",
+      "mar/26",
+      "mar/26",
+      "mar/26",
+      "abr/26",
+      "abr/26",
+      "abr/26"
+    ]
+  },
+  "08a_histogram_bin": {
+    "width": 516.0,
+    "height": 306.0,
+    "text_count": 20,
+    "sample_texts": [
+      "20",
+      "40",
+      "60",
+      "80",
+      "100",
+      "120",
+      "140",
+      "160"
+    ]
+  },
+  "08b_kde_density": {
+    "width": 526.0,
+    "height": 312.0,
+    "text_count": 30,
+    "sample_texts": [
+      "20",
+      "30",
+      "40",
+      "50",
+      "60",
+      "70",
+      "80",
+      "90"
+    ]
+  },
+  "09_boxplot_by_group": {
+    "width": 495.0,
+    "height": 347.0,
+    "text_count": 12,
+    "sample_texts": [
+      "Auth",
+      "Billing",
+      "Catalog",
+      "Search",
+      "0",
+      "50",
+      "100",
+      "150"
+    ]
+  },
+  "10_scatter_regression_outliers": {
+    "width": 535.0,
+    "height": 342.0,
+    "text_count": 32,
+    "sample_texts": [
+      "0",
+      "50",
+      "100",
+      "150",
+      "200",
+      "250",
+      "300",
+      "350"
+    ]
+  },
+  "11_diverging_bar_zero": {
+    "width": 559.0,
+    "height": 318.0,
+    "text_count": 18,
+    "sample_texts": [
+      "−10,0",
+      "−8,0",
+      "−6,0",
+      "−4,0",
+      "−2,0",
+      "+0,0",
+      "+2,0",
+      "+4,0"
+    ]
+  },
+  "12_diverging_stacked_bar": {
+    "width": 701.0,
+    "height": 298.0,
+    "text_count": 25,
+    "sample_texts": [
+      "−40",
+      "−30",
+      "−20",
+      "−10",
+      "0",
+      "10",
+      "20",
+      "30"
+    ]
+  },
+  "13_heatmap_sequential_gradient": {
+    "width": 482.0,
+    "height": 336.0,
+    "text_count": 21,
+    "sample_texts": [
+      "20",
+      "40",
+      "60",
+      "80",
+      "Req/h (mil)",
+      "Pico de tráfego ocorre entre 12h e 16h de terça a quinta",
+      "Requisições por hora e dia da semana (mil/h). Fonte: edge.traffic, 01/09/2026",
+      "00h"
+    ]
+  },
+  "14_funnel_horizontal_bar": {
+    "width": 565.0,
+    "height": 306.0,
+    "text_count": 30,
+    "sample_texts": [
+      "0",
+      "1.000",
+      "2.000",
+      "3.000",
+      "4.000",
+      "5.000",
+      "6.000",
+      "7.000"
+    ]
+  },
+  "15a_choropleth_geoshape": {
+    "width": 615.0,
+    "height": 398.0,
+    "text_count": 8,
+    "sample_texts": [
+      "30",
+      "40",
+      "50",
+      "60",
+      "70",
+      "Adoção (/100k)",
+      "Sudeste e Sul lideram adoção digital por 100 mil habitantes",
+      "Taxa de adoção por macrorregião (usuários/100 mil hab., mapa sintético). Fonte: geo.adoption, 01/09/2026"
+    ]
+  },
+  "15b_proportional_bubble_geo": {
+    "width": 678.0,
+    "height": 398.0,
+    "text_count": 8,
+    "sample_texts": [
+      "0",
+      "10.000",
+      "20.000",
+      "30.000",
+      "40.000",
+      "Pedidos (un)",
+      "São Paulo e Rio concentram 61% do volume absoluto de pedidos",
+      "Volume de pedidos por polo regional (bolhas proporcionais sobre TopoJSON sintético). Fonte: ops.orders, 01/09/2026"
+    ]
+  },
+  "16_small_multiples_facet": {
+    "width": 581.0,
+    "height": 359.0,
+    "text_count": 28,
+    "sample_texts": [
+      "0,0%",
+      "1,0%",
+      "2,0%",
+      "Erro 5xx (%)",
+      "0,0%",
+      "1,0%",
+      "2,0%",
+      "Erro 5xx (%)"
+    ]
+  },
+  "17a_grouped_bar_xoffset": {
+    "width": 577.0,
+    "height": 306.0,
+    "text_count": 15,
+    "sample_texts": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "R$ 0,0",
+      "R$ 5,0",
+      "R$ 10,0",
+      "R$ 15,0"
+    ]
+  },
+  "17b_concat_hconcat_vconcat": {
+    "width": 592.0,
+    "height": 376.0,
+    "text_count": 35,
+    "sample_texts": [
+      "abr/26",
+      "mai/26",
+      "jun/26",
+      "jul/26",
+      "ago/26",
+      "0,0",
+      "5,0",
+      "10,0"
+    ]
+  }
+}

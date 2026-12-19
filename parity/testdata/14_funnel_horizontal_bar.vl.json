@@ -1,0 +1,55 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 460,
+  "height": 220,
+  "title": {
+    "text": "Maior queda do funil ocorre entre cadastro e ativação (-54%)",
+    "subtitle": "Usuários por etapa do funil de onboarding em agosto. Fonte: growth.funnel, 01/09/2026"
+  },
+  "data": {
+    "values": [
+      {"etapa": "1. Visita", "usuarios": 12400, "rotulo": "12.400 (100%)"},
+      {"etapa": "2. Cadastro", "usuarios": 6820, "rotulo": "6.820 (55%)"},
+      {"etapa": "3. Ativação", "usuarios": 3140, "rotulo": "3.140 (25%)"},
+      {"etapa": "4. Primeira ação", "usuarios": 2290, "rotulo": "2.290 (18%)"},
+      {"etapa": "5. Retenção 30d", "usuarios": 1610, "rotulo": "1.610 (13%)"}
+    ]
+  },
+  "layer": [
+    {
+      "mark": "bar",
+      "encoding": {
+        "y": {
+          "field": "etapa",
+          "type": "ordinal",
+          "sort": ["1. Visita", "2. Cadastro", "3. Ativação", "4. Primeira ação", "5. Retenção 30d"],
+          "axis": {"title": null}
+        },
+        "x": {
+          "field": "usuarios",
+          "type": "quantitative",
+          "scale": {"domain": [0, 15500]},
+          "axis": {"title": "Usuários (un)", "format": ",.0f", "grid": false}
+        },
+        "color": {
+          "field": "etapa",
+          "type": "ordinal",
+          "legend": null,
+          "sort": ["1. Visita", "2. Cadastro", "3. Ativação", "4. Primeira ação", "5. Retenção 30d"]
+        }
+      }
+    },
+    {
+      "mark": {"type": "text", "align": "left", "dx": 6},
+      "encoding": {
+        "y": {
+          "field": "etapa",
+          "type": "ordinal",
+          "sort": ["1. Visita", "2. Cadastro", "3. Ativação", "4. Primeira ação", "5. Retenção 30d"]
+        },
+        "x": {"field": "usuarios", "type": "quantitative"},
+        "text": {"field": "rotulo", "type": "nominal"}
+      }
+    }
+  ]
+}

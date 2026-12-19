@@ -1,0 +1,66 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 360,
+  "height": 340,
+  "title": {
+    "text": "Sudeste e Sul lideram adoção digital por 100 mil habitantes",
+    "subtitle": "Taxa de adoção por macrorregião (usuários/100 mil hab., mapa sintético). Fonte: geo.adoption, 01/09/2026"
+  },
+  "data": {
+    "values": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {"regiao": "Norte", "taxa": 24.5},
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[[-70, -10], [-70, 2], [-48, 2], [-48, -10], [-70, -10]]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {"regiao": "Nordeste", "taxa": 41.2},
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[[-48, -17], [-48, -2], [-35, -2], [-35, -17], [-48, -17]]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {"regiao": "Centro-Oeste", "taxa": 53.8},
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[[-62, -23], [-62, -10], [-48, -10], [-48, -23], [-62, -23]]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {"regiao": "Sudeste", "taxa": 78.4},
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[[-48, -25], [-48, -17], [-38, -17], [-38, -25], [-48, -25]]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {"regiao": "Sul", "taxa": 69.1},
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[[-56, -33], [-56, -25], [-46, -25], [-46, -33], [-56, -33]]]
+          }
+        }
+      ]
+    },
+    "format": {"type": "json", "property": "features"}
+  },
+  "projection": {"type": "mercator"},
+  "mark": {"type": "geoshape", "stroke": "#FFFFFF", "strokeWidth": 1.2},
+  "encoding": {
+    "color": {
+      "field": "properties.taxa",
+      "type": "quantitative",
+      "title": "Adoção (/100k)"
+    }
+  }
+}

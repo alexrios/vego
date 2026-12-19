@@ -1,0 +1,35 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 460,
+  "height": 220,
+  "title": {
+    "text": "Tempo de resposta se concentra entre 40 ms e 90 ms",
+    "subtitle": "Distribuição de latência em 40 amostras do serviço API. Fonte: apm.samples, 01/09/2026"
+  },
+  "data": {
+    "values": [
+      {"latencia_ms": 22}, {"latencia_ms": 28}, {"latencia_ms": 34}, {"latencia_ms": 39},
+      {"latencia_ms": 42}, {"latencia_ms": 44}, {"latencia_ms": 46}, {"latencia_ms": 48},
+      {"latencia_ms": 50}, {"latencia_ms": 51}, {"latencia_ms": 53}, {"latencia_ms": 54},
+      {"latencia_ms": 55}, {"latencia_ms": 57}, {"latencia_ms": 58}, {"latencia_ms": 60},
+      {"latencia_ms": 61}, {"latencia_ms": 62}, {"latencia_ms": 64}, {"latencia_ms": 65},
+      {"latencia_ms": 67}, {"latencia_ms": 68}, {"latencia_ms": 70}, {"latencia_ms": 72},
+      {"latencia_ms": 74}, {"latencia_ms": 75}, {"latencia_ms": 77}, {"latencia_ms": 79},
+      {"latencia_ms": 81}, {"latencia_ms": 84}, {"latencia_ms": 87}, {"latencia_ms": 91},
+      {"latencia_ms": 95}, {"latencia_ms": 102}, {"latencia_ms": 108}, {"latencia_ms": 116},
+      {"latencia_ms": 124}, {"latencia_ms": 135}, {"latencia_ms": 148}, {"latencia_ms": 162}
+    ]
+  },
+  "mark": "bar",
+  "encoding": {
+    "x": {
+      "field": "latencia_ms",
+      "bin": {"maxbins": 10},
+      "axis": {"title": "Latência (ms)", "format": ",.0f"}
+    },
+    "y": {
+      "aggregate": "count",
+      "axis": {"title": "Requisições (un)", "format": ",.0f"}
+    }
+  }
+}

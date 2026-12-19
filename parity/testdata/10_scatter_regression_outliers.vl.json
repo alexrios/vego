@@ -1,0 +1,49 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 460,
+  "height": 250,
+  "title": {
+    "text": "Endpoints com maior volume tendem a registrar latência mais alta",
+    "subtitle": "Volume vs latência p95 por endpoint com linha de regressão. Fonte: apm.routes, 01/09/2026"
+  },
+  "data": {
+    "values": [
+      {"rota": "/health", "req_min": 120, "latencia_ms": 18, "outlier": false},
+      {"rota": "/login", "req_min": 210, "latencia_ms": 32, "outlier": false},
+      {"rota": "/profile", "req_min": 290, "latencia_ms": 41, "outlier": false},
+      {"rota": "/items", "req_min": 360, "latencia_ms": 53, "outlier": false},
+      {"rota": "/cart", "req_min": 440, "latencia_ms": 62, "outlier": false},
+      {"rota": "/prices", "req_min": 520, "latencia_ms": 74, "outlier": false},
+      {"rota": "/orders", "req_min": 610, "latencia_ms": 88, "outlier": false},
+      {"rota": "/search", "req_min": 680, "latencia_ms": 146, "outlier": true},
+      {"rota": "/checkout", "req_min": 790, "latencia_ms": 112, "outlier": false},
+      {"rota": "/export", "req_min": 310, "latencia_ms": 128, "outlier": true}
+    ]
+  },
+  "layer": [
+    {
+      "mark": {"type": "point", "filled": true, "size": 70},
+      "encoding": {
+        "x": {"field": "req_min", "type": "quantitative", "axis": {"title": "Volume (req/min)", "format": ",.0f"}},
+        "y": {"field": "latencia_ms", "type": "quantitative", "axis": {"title": "Latência p95 (ms)", "format": ",.0f"}}
+      }
+    },
+    {
+      "transform": [{"regression": "latencia_ms", "on": "req_min"}],
+      "mark": {"type": "line", "strokeDash": [4, 4], "color": "#4B5563"},
+      "encoding": {
+        "x": {"field": "req_min", "type": "quantitative"},
+        "y": {"field": "latencia_ms", "type": "quantitative"}
+      }
+    },
+    {
+      "transform": [{"filter": "datum.outlier == true"}],
+      "mark": {"type": "text", "align": "left", "dx": 7, "dy": -4, "fontWeight": 600},
+      "encoding": {
+        "x": {"field": "req_min", "type": "quantitative"},
+        "y": {"field": "latencia_ms", "type": "quantitative"},
+        "text": {"field": "rota", "type": "nominal"}
+      }
+    }
+  ]
+}

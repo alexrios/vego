@@ -1,0 +1,22 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "MAU cresceu 13% entre março e agosto",
+    "subtitle": "Usuários ativos por mês. Fonte: analytics.mau, 08/09/2026"
+  },
+  "data": {"url": "mau.csv", "format": {"parse": {"mes": "date:'%Y-%m-%d'"}}},
+  "mark": "bar",
+  "encoding": {
+    "x": {
+      "field": "mes",
+      "type": "ordinal",
+      "timeUnit": "yearmonth",
+      "axis": {"title": null, "format": "%b/%y"}
+    },
+    "y": {
+      "field": "mau",
+      "type": "quantitative",
+      "axis": {"title": "Usuários ativos (un)", "format": ",.0f"}
+    }
+  }
+}

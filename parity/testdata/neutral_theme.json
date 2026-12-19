@@ -1,0 +1,70 @@
+{
+  "background": "#FFFFFF",
+  "font": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
+  "title": {
+    "anchor": "start",
+    "fontSize": 16,
+    "fontWeight": 600,
+    "color": "#1F2937",
+    "subtitleFontSize": 12,
+    "subtitleColor": "#4B5563",
+    "subtitlePadding": 4,
+    "offset": 12
+  },
+  "axis": {
+    "labelColor": "#4B5563",
+    "titleColor": "#1F2937",
+    "labelFontSize": 11,
+    "titleFontSize": 12,
+    "titleFontWeight": 500,
+    "domainColor": "#CBD5E1",
+    "tickColor": "#CBD5E1",
+    "gridColor": "#E5E7EB",
+    "gridDash": [2, 2]
+  },
+  "axisX": {
+    "grid": false
+  },
+  "legend": {
+    "labelColor": "#4B5563",
+    "titleColor": "#1F2937",
+    "labelFontSize": 11,
+    "titleFontSize": 11
+  },
+  "header": {
+    "labelColor": "#1F2937",
+    "titleColor": "#4B5563"
+  },
+  "view": {
+    "stroke": "transparent"
+  },
+  "mark": {
+    "color": "#0072B2"
+  },
+  "bar": {
+    "color": "#0072B2",
+    "cornerRadiusEnd": 3
+  },
+  "line": {
+    "color": "#0072B2",
+    "strokeWidth": 2.2
+  },
+  "point": {
+    "filled": true,
+    "size": 60
+  },
+  "text": {
+    "color": "#1F2937",
+    "fontSize": 11
+  },
+  "arc": {
+    "stroke": "#FFFFFF",
+    "strokeWidth": 1.5
+  },
+  "range": {
+    "category": ["#0072B2", "#D55E00", "#009E73", "#C026D3", "#A16207", "#0284C7"],
+    "ordinal": ["#60A5FA", "#3B82F6", "#2563EB", "#1D4ED8", "#1E40AF"],
+    "ramp": ["#DBEAFE", "#BFDBFE", "#93C5FD", "#60A5FA", "#3B82F6", "#2563EB", "#1D4ED8"],
+    "diverging": ["#D55E00", "#EBB194", "#E5E7EB", "#8BB8D9", "#0072B2"]
+  }
+}

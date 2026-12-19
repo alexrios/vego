@@ -1,0 +1,43 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 480,
+  "height": 240,
+  "title": {
+    "text": "Tráfego orgânico ganhou 12 pontos percentuais em seis meses",
+    "subtitle": "Composição de sessões por origem (%). Fonte: analytics.sessions, 01/09/2026"
+  },
+  "data": {
+    "values": [
+      {"mes": "2026-03-01", "origem": "Orgânico", "sessoes": 4200},
+      {"mes": "2026-03-01", "origem": "Parcerias", "sessoes": 3100},
+      {"mes": "2026-03-01", "origem": "Pago", "sessoes": 2700},
+      {"mes": "2026-04-01", "origem": "Orgânico", "sessoes": 4600},
+      {"mes": "2026-04-01", "origem": "Parcerias", "sessoes": 3000},
+      {"mes": "2026-04-01", "origem": "Pago", "sessoes": 2500},
+      {"mes": "2026-05-01", "origem": "Orgânico", "sessoes": 5100},
+      {"mes": "2026-05-01", "origem": "Parcerias", "sessoes": 2950},
+      {"mes": "2026-05-01", "origem": "Pago", "sessoes": 2350},
+      {"mes": "2026-06-01", "origem": "Orgânico", "sessoes": 5450},
+      {"mes": "2026-06-01", "origem": "Parcerias", "sessoes": 2800},
+      {"mes": "2026-06-01", "origem": "Pago", "sessoes": 2250},
+      {"mes": "2026-07-01", "origem": "Orgânico", "sessoes": 5800},
+      {"mes": "2026-07-01", "origem": "Parcerias", "sessoes": 2700},
+      {"mes": "2026-07-01", "origem": "Pago", "sessoes": 2100},
+      {"mes": "2026-08-01", "origem": "Orgânico", "sessoes": 6050},
+      {"mes": "2026-08-01", "origem": "Parcerias", "sessoes": 2650},
+      {"mes": "2026-08-01", "origem": "Pago", "sessoes": 2000}
+    ],
+    "format": {"parse": {"mes": "date:'%Y-%m-%d'"}}
+  },
+  "mark": "area",
+  "encoding": {
+    "x": {"field": "mes", "type": "temporal", "axis": {"title": null, "format": "%b/%y"}},
+    "y": {
+      "field": "sessoes",
+      "type": "quantitative",
+      "stack": "normalize",
+      "axis": {"title": "Participação (%)", "format": ".0%"}
+    },
+    "color": {"field": "origem", "type": "nominal", "title": "Origem"}
+  }
+}

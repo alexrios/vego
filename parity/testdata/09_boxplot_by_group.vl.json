@@ -1,0 +1,34 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 440,
+  "height": 240,
+  "title": {
+    "text": "Serviço Search apresenta a maior dispersão de latência",
+    "subtitle": "Distribuição de latência por serviço (ms). Fonte: apm.services, 01/09/2026"
+  },
+  "data": {
+    "values": [
+      {"servico": "Auth", "ms": 18}, {"servico": "Auth", "ms": 21}, {"servico": "Auth", "ms": 22},
+      {"servico": "Auth", "ms": 24}, {"servico": "Auth", "ms": 25}, {"servico": "Auth", "ms": 26},
+      {"servico": "Auth", "ms": 27}, {"servico": "Auth", "ms": 29}, {"servico": "Auth", "ms": 31},
+      {"servico": "Auth", "ms": 48},
+      {"servico": "Billing", "ms": 45}, {"servico": "Billing", "ms": 50}, {"servico": "Billing", "ms": 54},
+      {"servico": "Billing", "ms": 58}, {"servico": "Billing", "ms": 60}, {"servico": "Billing", "ms": 62},
+      {"servico": "Billing", "ms": 66}, {"servico": "Billing", "ms": 71}, {"servico": "Billing", "ms": 76},
+      {"servico": "Billing", "ms": 98},
+      {"servico": "Catalog", "ms": 30}, {"servico": "Catalog", "ms": 34}, {"servico": "Catalog", "ms": 36},
+      {"servico": "Catalog", "ms": 39}, {"servico": "Catalog", "ms": 41}, {"servico": "Catalog", "ms": 43},
+      {"servico": "Catalog", "ms": 46}, {"servico": "Catalog", "ms": 49}, {"servico": "Catalog", "ms": 52},
+      {"servico": "Catalog", "ms": 60},
+      {"servico": "Search", "ms": 55}, {"servico": "Search", "ms": 68}, {"servico": "Search", "ms": 75},
+      {"servico": "Search", "ms": 88}, {"servico": "Search", "ms": 94}, {"servico": "Search", "ms": 105},
+      {"servico": "Search", "ms": 118}, {"servico": "Search", "ms": 132}, {"servico": "Search", "ms": 149},
+      {"servico": "Search", "ms": 195}
+    ]
+  },
+  "mark": {"type": "boxplot", "extent": 1.5},
+  "encoding": {
+    "x": {"field": "servico", "type": "nominal", "axis": {"title": null}},
+    "y": {"field": "ms", "type": "quantitative", "axis": {"title": "Latência (ms)", "format": ",.0f"}}
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 360,
+  "height": 240,
+  "title": {
+    "text": "Pico de tráfego ocorre entre 12h e 16h de terça a quinta",
+    "subtitle": "Requisições por hora e dia da semana (mil/h). Fonte: edge.traffic, 01/09/2026"
+  },
+  "data": {
+    "values": [
+      {"dia": "Seg", "hora": "00h", "req_mil": 12}, {"dia": "Seg", "hora": "04h", "req_mil": 8},
+      {"dia": "Seg", "hora": "08h", "req_mil": 42}, {"dia": "Seg", "hora": "12h", "req_mil": 68},
+      {"dia": "Seg", "hora": "16h", "req_mil": 61}, {"dia": "Seg", "hora": "20h", "req_mil": 34},
+      {"dia": "Ter", "hora": "00h", "req_mil": 14}, {"dia": "Ter", "hora": "04h", "req_mil": 9},
+      {"dia": "Ter", "hora": "08h", "req_mil": 51}, {"dia": "Ter", "hora": "12h", "req_mil": 88},
+      {"dia": "Ter", "hora": "16h", "req_mil": 82}, {"dia": "Ter", "hora": "20h", "req_mil": 39},
+      {"dia": "Qua", "hora": "00h", "req_mil": 15}, {"dia": "Qua", "hora": "04h", "req_mil": 10},
+      {"dia": "Qua", "hora": "08h", "req_mil": 54}, {"dia": "Qua", "hora": "12h", "req_mil": 94},
+      {"dia": "Qua", "hora": "16h", "req_mil": 86}, {"dia": "Qua", "hora": "20h", "req_mil": 41},
+      {"dia": "Qui", "hora": "00h", "req_mil": 13}, {"dia": "Qui", "hora": "04h", "req_mil": 9},
+      {"dia": "Qui", "hora": "08h", "req_mil": 49}, {"dia": "Qui", "hora": "12h", "req_mil": 85},
+      {"dia": "Qui", "hora": "16h", "req_mil": 79}, {"dia": "Qui", "hora": "20h", "req_mil": 38},
+      {"dia": "Sex", "hora": "00h", "req_mil": 14}, {"dia": "Sex", "hora": "04h", "req_mil": 11},
+      {"dia": "Sex", "hora": "08h", "req_mil": 44}, {"dia": "Sex", "hora": "12h", "req_mil": 71},
+      {"dia": "Sex", "hora": "16h", "req_mil": 58}, {"dia": "Sex", "hora": "20h", "req_mil": 30},
+      {"dia": "Sáb", "hora": "00h", "req_mil": 16}, {"dia": "Sáb", "hora": "04h", "req_mil": 12},
+      {"dia": "Sáb", "hora": "08h", "req_mil": 24}, {"dia": "Sáb", "hora": "12h", "req_mil": 32},
+      {"dia": "Sáb", "hora": "16h", "req_mil": 29}, {"dia": "Sáb", "hora": "20h", "req_mil": 22},
+      {"dia": "Dom", "hora": "00h", "req_mil": 14}, {"dia": "Dom", "hora": "04h", "req_mil": 10},
+      {"dia": "Dom", "hora": "08h", "req_mil": 18}, {"dia": "Dom", "hora": "12h", "req_mil": 26},
+      {"dia": "Dom", "hora": "16h", "req_mil": 25}, {"dia": "Dom", "hora": "20h", "req_mil": 20}
+    ]
+  },
+  "mark": "rect",
+  "encoding": {
+    "x": {
+      "field": "hora",
+      "type": "ordinal",
+      "sort": ["00h", "04h", "08h", "12h", "16h", "20h"],
+      "axis": {"title": "Faixa horária"}
+    },
+    "y": {
+      "field": "dia",
+      "type": "ordinal",
+      "sort": ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"],
+      "axis": {"title": null}
+    },
+    "color": {
+      "field": "req_mil",
+      "type": "quantitative",
+      "title": "Req/h (mil)"
+    }
+  }
+}

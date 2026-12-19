@@ -1,0 +1,45 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 460,
+  "height": 230,
+  "title": {
+    "text": "Squad Pagamentos lidera entrega de deploys no trimestre",
+    "subtitle": "Deploys em produção por squad (ênfase em Pagamentos). Fonte: ci.metrics, 01/09/2026"
+  },
+  "data": {
+    "values": [
+      {"squad": "Pagamentos", "deploys": 184, "foco": "Destaque"},
+      {"squad": "Core API", "deploys": 152, "foco": "Demais"},
+      {"squad": "Busca", "deploys": 129, "foco": "Demais"},
+      {"squad": "Identidade", "deploys": 108, "foco": "Demais"},
+      {"squad": "Notificações", "deploys": 91, "foco": "Demais"},
+      {"squad": "Relatórios", "deploys": 64, "foco": "Demais"}
+    ]
+  },
+  "layer": [
+    {
+      "mark": "bar",
+      "encoding": {
+        "y": {"field": "squad", "type": "nominal", "sort": "-x", "axis": {"title": null}},
+        "x": {"field": "deploys", "type": "quantitative", "axis": {"title": "Deploys (un)", "format": ",.0f", "grid": false}},
+        "color": {
+          "field": "foco",
+          "type": "nominal",
+          "legend": null,
+          "scale": {
+            "domain": ["Destaque", "Demais"],
+            "range": ["#0072B2", "#CBD5E1"]
+          }
+        }
+      }
+    },
+    {
+      "mark": {"type": "text", "align": "left", "dx": 6, "fontWeight": 600},
+      "encoding": {
+        "y": {"field": "squad", "type": "nominal", "sort": "-x"},
+        "x": {"field": "deploys", "type": "quantitative"},
+        "text": {"field": "deploys", "type": "quantitative", "format": ",.0f"}
+      }
+    }
+  ]
+}

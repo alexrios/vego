@@ -1,0 +1,10 @@
+bin/
+dist/
+mise.local.toml
+*.out
+*.test
+*.prof
+coverage.html
+.DS_Store
+/*.svg
+/*.png

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Volume subiu 34% sem degradar disponibilidade nos últimos meses",
+    "subtitle": "Painéis alinhados (hconcat + vconcat) substituindo eixo Y duplo. Fonte: sre.kpi, 01/09/2026"
+  },
+  "data": {
+    "values": [
+      {"mes": "2026-04-01", "req_mi": 18.2, "sla": 0.9982, "incidentes": 4},
+      {"mes": "2026-05-01", "req_mi": 20.4, "sla": 0.9986, "incidentes": 3},
+      {"mes": "2026-06-01", "req_mi": 21.9, "sla": 0.9991, "incidentes": 2},
+      {"mes": "2026-07-01", "req_mi": 23.1, "sla": 0.9993, "incidentes": 1},
+      {"mes": "2026-08-01", "req_mi": 24.4, "sla": 0.9995, "incidentes": 1}
+    ],
+    "format": {"parse": {"mes": "date:'%Y-%m-%d'"}}
+  },
+  "vconcat": [
+    {
+      "hconcat": [
+        {
+          "width": 220,
+          "height": 140,
+          "mark": "bar",
+          "encoding": {
+            "x": {"field": "mes", "type": "ordinal", "timeUnit": "yearmonth", "axis": {"title": null, "format": "%b/%y"}},
+            "y": {"field": "req_mi", "type": "quantitative", "axis": {"title": "Volume (mi req)", "format": ",.1f"}}
+          }
+        },
+        {
+          "width": 220,
+          "height": 140,
+          "mark": {"type": "line", "point": true},
+          "encoding": {
+            "x": {"field": "mes", "type": "ordinal", "timeUnit": "yearmonth", "axis": {"title": null, "format": "%b/%y"}},
+            "y": {"field": "sla", "type": "quantitative", "scale": {"domain": [0.997, 1.0]}, "axis": {"title": "Disponibilidade (%)", "format": ".2%"}}
+          }
+        }
+      ]
+    },
+    {
+      "width": 490,
+      "height": 110,
+      "mark": "bar",
+      "encoding": {
+        "x": {"field": "mes", "type": "ordinal", "timeUnit": "yearmonth", "axis": {"title": null, "format": "%b/%y"}},
+        "y": {"field": "incidentes", "type": "quantitative", "axis": {"title": "Incidentes sev-2 (un)", "format": ",.0f"}}
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 440,
+  "height": 230,
+  "title": {
+    "text": "Receita trimestral de 2026 superou 2025 em todos os trimestres",
+    "subtitle": "Receita bruta comparada por trimestre (R$ mi). Fonte: finance.revenue, 01/09/2026"
+  },
+  "data": {
+    "values": [
+      {"trimestre": "Q1", "ano": "2025", "receita_mi": 14.2},
+      {"trimestre": "Q1", "ano": "2026", "receita_mi": 17.8},
+      {"trimestre": "Q2", "ano": "2025", "receita_mi": 15.6},
+      {"trimestre": "Q2", "ano": "2026", "receita_mi": 19.4},
+      {"trimestre": "Q3", "ano": "2025", "receita_mi": 16.8},
+      {"trimestre": "Q3", "ano": "2026", "receita_mi": 21.5},
+      {"trimestre": "Q4", "ano": "2025", "receita_mi": 18.1},
+      {"trimestre": "Q4", "ano": "2026", "receita_mi": 23.9}
+    ]
+  },
+  "mark": "bar",
+  "encoding": {
+    "x": {"field": "trimestre", "type": "ordinal", "axis": {"title": null}},
+    "xOffset": {"field": "ano", "type": "nominal"},
+    "y": {"field": "receita_mi", "type": "quantitative", "axis": {"title": "Receita (R$ mi)", "format": "$,.1f"}},
+    "color": {"field": "ano", "type": "nominal", "title": "Ano"}
+  }
+}

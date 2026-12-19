@@ -1,0 +1,46 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 460,
+  "height": 220,
+  "title": {
+    "text": "Cobertura de testes subiu em todos os domínios entre Q1 e Q2",
+    "subtitle": "Cobertura de código por domínio (%). Fonte: qa.coverage, 01/09/2026"
+  },
+  "data": {
+    "values": [
+      {"dominio": "Checkout", "periodo": "Q1", "cobertura": 0.62},
+      {"dominio": "Checkout", "periodo": "Q2", "cobertura": 0.84},
+      {"dominio": "Catálogo", "periodo": "Q1", "cobertura": 0.58},
+      {"dominio": "Catálogo", "periodo": "Q2", "cobertura": 0.76},
+      {"dominio": "Auth", "periodo": "Q1", "cobertura": 0.71},
+      {"dominio": "Auth", "periodo": "Q2", "cobertura": 0.89},
+      {"dominio": "Billing", "periodo": "Q1", "cobertura": 0.49},
+      {"dominio": "Billing", "periodo": "Q2", "cobertura": 0.72},
+      {"dominio": "Search", "periodo": "Q1", "cobertura": 0.66},
+      {"dominio": "Search", "periodo": "Q2", "cobertura": 0.78}
+    ]
+  },
+  "encoding": {
+    "y": {"field": "dominio", "type": "nominal", "axis": {"title": null}},
+    "x": {"field": "cobertura", "type": "quantitative", "scale": {"domain": [0.4, 1.0]}, "axis": {"title": "Cobertura (%)", "format": ".0%"}}
+  },
+  "layer": [
+    {
+      "mark": {"type": "line", "color": "#94A3B8", "strokeWidth": 2},
+      "encoding": {
+        "detail": {"field": "dominio", "type": "nominal"}
+      }
+    },
+    {
+      "mark": {"type": "point", "filled": true, "size": 90},
+      "encoding": {
+        "color": {
+          "field": "periodo",
+          "type": "nominal",
+          "title": "Período",
+          "scale": {"domain": ["Q1", "Q2"], "range": ["#93C5FD", "#0072B2"]}
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 360,
+  "height": 340,
+  "title": {
+    "text": "São Paulo e Rio concentram 61% do volume absoluto de pedidos",
+    "subtitle": "Volume de pedidos por polo regional (bolhas proporcionais sobre TopoJSON sintético). Fonte: ops.orders, 01/09/2026"
+  },
+  "projection": {"type": "mercator"},
+  "layer": [
+    {
+      "data": {
+        "values": {
+          "type": "Topology",
+          "transform": {"scale": [1, 1], "translate": [-70, -35]},
+          "objects": {
+            "regioes": {
+              "type": "GeometryCollection",
+              "geometries": [
+                {"type": "Polygon", "id": "Norte", "properties": {"nome": "Norte"}, "arcs": [[0]]},
+                {"type": "Polygon", "id": "Nordeste", "properties": {"nome": "Nordeste"}, "arcs": [[1]]},
+                {"type": "Polygon", "id": "Centro-Oeste", "properties": {"nome": "Centro-Oeste"}, "arcs": [[2]]},
+                {"type": "Polygon", "id": "Sudeste", "properties": {"nome": "Sudeste"}, "arcs": [[3]]},
+                {"type": "Polygon", "id": "Sul", "properties": {"nome": "Sul"}, "arcs": [[4]]}
+              ]
+            }
+          },
+          "arcs": [
+            [[0, 25], [0, 12], [22, 0], [0, -12], [-22, 0]],
+            [[22, 18], [0, 15], [13, 0], [0, -15], [-13, 0]],
+            [[8, 12], [0, 13], [14, 0], [0, -13], [-14, 0]],
+            [[22, 10], [0, 8], [10, 0], [0, -8], [-10, 0]],
+            [[14, 2], [0, 8], [10, 0], [0, -8], [-10, 0]]
+          ]
+        },
+        "format": {"type": "topojson", "feature": "regioes"}
+      },
+      "mark": {"type": "geoshape", "fill": "#F1F5F9", "stroke": "#CBD5E1", "strokeWidth": 1}
+    },
+    {
+      "data": {
+        "values": [
+          {"cidade": "São Paulo", "lon": -46.6, "lat": -23.5, "pedidos": 48200},
+          {"cidade": "Rio de Janeiro", "lon": -43.2, "lat": -22.9, "pedidos": 24500},
+          {"cidade": "Belo Horizonte", "lon": -43.9, "lat": -19.9, "pedidos": 14800},
+          {"cidade": "Porto Alegre", "lon": -51.2, "lat": -30.0, "pedidos": 12100},
+          {"cidade": "Recife", "lon": -34.9, "lat": -8.0, "pedidos": 9600},
+          {"cidade": "Brasília", "lon": -47.9, "lat": -15.8, "pedidos": 7400},
+          {"cidade": "Manaus", "lon": -60.0, "lat": -3.1, "pedidos": 4100}
+        ]
+      },
+      "mark": {"type": "circle", "color": "#0072B2", "opacity": 0.78, "stroke": "#FFFFFF", "strokeWidth": 1},
+      "encoding": {
+        "longitude": {"field": "lon", "type": "quantitative"},
+        "latitude": {"field": "lat", "type": "quantitative"},
+        "size": {
+          "field": "pedidos",
+          "type": "quantitative",
+          "title": "Pedidos (un)",
+          "scale": {"range": [40, 420]}
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 460,
+  "height": 220,
+  "title": {
+    "text": "Suporte técnico concentrou 38% dos chamados resolvidos",
+    "subtitle": "Chamados fechados por fila em agosto. Fonte: helpdesk.summary, 01/09/2026"
+  },
+  "data": {
+    "values": [
+      {"fila": "Suporte técnico", "chamados": 4280},
+      {"fila": "Integração API", "chamados": 2910},
+      {"fila": "Faturamento", "chamados": 1840},
+      {"fila": "Acesso e contas", "chamados": 1320},
+      {"fila": "Onboarding", "chamados": 910}
+    ]
+  },
+  "mark": "bar",
+  "encoding": {
+    "y": {
+      "field": "fila",
+      "type": "nominal",
+      "sort": "-x",
+      "axis": {"title": null}
+    },
+    "x": {
+      "field": "chamados",
+      "type": "quantitative",
+      "axis": {"title": "Chamados resolvidos (un)", "format": ",.0f"}
+    }
+  }
+}

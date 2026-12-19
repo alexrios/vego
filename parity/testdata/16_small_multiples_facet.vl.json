@@ -1,0 +1,47 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Seis squads reduziram taxa de erro abaixo de 1% em agosto",
+    "subtitle": "Taxa de erro 5xx mensal por squad (mesma escala Y). Fonte: sre.errors, 01/09/2026"
+  },
+  "data": {
+    "values": [
+      {"squad": "Alpha", "mes": "2026-05-01", "erro": 0.018},
+      {"squad": "Alpha", "mes": "2026-06-01", "erro": 0.014},
+      {"squad": "Alpha", "mes": "2026-07-01", "erro": 0.011},
+      {"squad": "Alpha", "mes": "2026-08-01", "erro": 0.008},
+      {"squad": "Beta", "mes": "2026-05-01", "erro": 0.012},
+      {"squad": "Beta", "mes": "2026-06-01", "erro": 0.010},
+      {"squad": "Beta", "mes": "2026-07-01", "erro": 0.009},
+      {"squad": "Beta", "mes": "2026-08-01", "erro": 0.006},
+      {"squad": "Gamma", "mes": "2026-05-01", "erro": 0.022},
+      {"squad": "Gamma", "mes": "2026-06-01", "erro": 0.017},
+      {"squad": "Gamma", "mes": "2026-07-01", "erro": 0.012},
+      {"squad": "Gamma", "mes": "2026-08-01", "erro": 0.009},
+      {"squad": "Delta", "mes": "2026-05-01", "erro": 0.015},
+      {"squad": "Delta", "mes": "2026-06-01", "erro": 0.011},
+      {"squad": "Delta", "mes": "2026-07-01", "erro": 0.008},
+      {"squad": "Delta", "mes": "2026-08-01", "erro": 0.005},
+      {"squad": "Epsilon", "mes": "2026-05-01", "erro": 0.019},
+      {"squad": "Epsilon", "mes": "2026-06-01", "erro": 0.016},
+      {"squad": "Epsilon", "mes": "2026-07-01", "erro": 0.011},
+      {"squad": "Epsilon", "mes": "2026-08-01", "erro": 0.007},
+      {"squad": "Zeta", "mes": "2026-05-01", "erro": 0.013},
+      {"squad": "Zeta", "mes": "2026-06-01", "erro": 0.012},
+      {"squad": "Zeta", "mes": "2026-07-01", "erro": 0.009},
+      {"squad": "Zeta", "mes": "2026-08-01", "erro": 0.007}
+    ],
+    "format": {"parse": {"mes": "date:'%Y-%m-%d'"}}
+  },
+  "facet": {"field": "squad", "type": "nominal", "title": null},
+  "columns": 3,
+  "spec": {
+    "width": 150,
+    "height": 110,
+    "mark": {"type": "line", "point": true},
+    "encoding": {
+      "x": {"field": "mes", "type": "temporal", "axis": {"title": null, "format": "%b"}},
+      "y": {"field": "erro", "type": "quantitative", "axis": {"title": "Erro 5xx (%)", "format": ".1%"}}
+    }
+  }
+}

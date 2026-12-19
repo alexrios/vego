@@ -1,0 +1,32 @@
+{
+  "background": "#0F172A",
+  "title": {
+    "color": "#F8FAFC",
+    "subtitleColor": "#CBD5E1"
+  },
+  "axis": {
+    "labelColor": "#CBD5E1",
+    "titleColor": "#CBD5E1",
+    "domainColor": "#334155",
+    "tickColor": "#334155",
+    "gridColor": "#334155"
+  },
+  "legend": {
+    "labelColor": "#CBD5E1",
+    "titleColor": "#CBD5E1"
+  },
+  "header": {
+    "labelColor": "#F8FAFC",
+    "titleColor": "#CBD5E1"
+  },
+  "text": {
+    "color": "#F8FAFC"
+  },
+  "arc": {
+    "stroke": "#0F172A"
+  },
+  "range": {
+    "ordinal": ["#DBEAFE", "#BFDBFE", "#93C5FD", "#60A5FA", "#3B82F6"],
+    "diverging": ["#D55E00", "#9E5C3E", "#475569", "#3B6E94", "#0072B2"]
+  }
+}

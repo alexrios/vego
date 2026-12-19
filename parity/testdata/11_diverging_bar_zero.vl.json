@@ -1,0 +1,39 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 460,
+  "height": 230,
+  "title": {
+    "text": "Sul e Sudeste superaram a meta enquanto Norte ficou 8,5 pp abaixo",
+    "subtitle": "Desvio percentual frente à meta de conversão por região (pp). Fonte: growth.targets, 01/09/2026"
+  },
+  "data": {
+    "values": [
+      {"regiao": "Sudeste", "desvio_pp": 6.4},
+      {"regiao": "Sul", "desvio_pp": 4.2},
+      {"regiao": "Centro-Oeste", "desvio_pp": 1.1},
+      {"regiao": "Nordeste", "desvio_pp": -3.8},
+      {"regiao": "Norte", "desvio_pp": -8.5}
+    ]
+  },
+  "layer": [
+    {
+      "mark": "bar",
+      "encoding": {
+        "y": {"field": "regiao", "type": "nominal", "sort": "-x", "axis": {"title": null}},
+        "x": {"field": "desvio_pp", "type": "quantitative", "axis": {"title": "Desvio da meta (pp)", "format": "+,.1f"}},
+        "color": {
+          "field": "desvio_pp",
+          "type": "quantitative",
+          "legend": null,
+          "scale": {"domainMid": 0}
+        }
+      }
+    },
+    {
+      "mark": {"type": "rule", "color": "#475569", "strokeWidth": 1.2},
+      "encoding": {
+        "x": {"datum": 0}
+      }
+    }
+  ]
+}

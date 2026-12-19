@@ -1,0 +1,52 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 480,
+  "height": 240,
+  "title": {
+    "text": "Adoção móvel superou Web em julho de 2026",
+    "subtitle": "Taxa de adoção do novo fluxo por plataforma. Fonte: analytics.adoption, 01/09/2026"
+  },
+  "data": {
+    "values": [
+      {"mes": "2026-03-01", "idx": 1, "plataforma": "Web", "adocao": 0.44},
+      {"mes": "2026-04-01", "idx": 2, "plataforma": "Web", "adocao": 0.49},
+      {"mes": "2026-05-01", "idx": 3, "plataforma": "Web", "adocao": 0.53},
+      {"mes": "2026-06-01", "idx": 4, "plataforma": "Web", "adocao": 0.56},
+      {"mes": "2026-07-01", "idx": 5, "plataforma": "Web", "adocao": 0.58},
+      {"mes": "2026-08-01", "idx": 6, "plataforma": "Web", "adocao": 0.61},
+      {"mes": "2026-03-01", "idx": 1, "plataforma": "iOS", "adocao": 0.36},
+      {"mes": "2026-04-01", "idx": 2, "plataforma": "iOS", "adocao": 0.45},
+      {"mes": "2026-05-01", "idx": 3, "plataforma": "iOS", "adocao": 0.54},
+      {"mes": "2026-06-01", "idx": 4, "plataforma": "iOS", "adocao": 0.60},
+      {"mes": "2026-07-01", "idx": 5, "plataforma": "iOS", "adocao": 0.67},
+      {"mes": "2026-08-01", "idx": 6, "plataforma": "iOS", "adocao": 0.72},
+      {"mes": "2026-03-01", "idx": 1, "plataforma": "Android", "adocao": 0.28},
+      {"mes": "2026-04-01", "idx": 2, "plataforma": "Android", "adocao": 0.33},
+      {"mes": "2026-05-01", "idx": 3, "plataforma": "Android", "adocao": 0.39},
+      {"mes": "2026-06-01", "idx": 4, "plataforma": "Android", "adocao": 0.43},
+      {"mes": "2026-07-01", "idx": 5, "plataforma": "Android", "adocao": 0.47},
+      {"mes": "2026-08-01", "idx": 6, "plataforma": "Android", "adocao": 0.50}
+    ],
+    "format": {"parse": {"mes": "date:'%Y-%m-%d'"}}
+  },
+  "layer": [
+    {
+      "mark": {"type": "line", "point": false},
+      "encoding": {
+        "x": {"field": "mes", "type": "temporal", "axis": {"title": null, "format": "%b/%y"}},
+        "y": {"field": "adocao", "type": "quantitative", "axis": {"title": "Adoção (%)", "format": ".0%"}},
+        "color": {"field": "plataforma", "type": "nominal", "legend": null}
+      }
+    },
+    {
+      "transform": [{"filter": "datum.idx == 6"}],
+      "mark": {"type": "text", "align": "left", "dx": 6, "fontWeight": 600},
+      "encoding": {
+        "x": {"field": "mes", "type": "temporal"},
+        "y": {"field": "adocao", "type": "quantitative"},
+        "text": {"field": "plataforma", "type": "nominal"},
+        "color": {"field": "plataforma", "type": "nominal", "legend": null}
+      }
+    }
+  ]
+}

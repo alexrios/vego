@@ -1,0 +1,33 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 320,
+  "height": 280,
+  "title": {
+    "text": "Parcerias B2B concentram 56% da receita total",
+    "subtitle": "Distribuição de receita por canal (%). Fonte: erp.revenue, 01/09/2026"
+  },
+  "data": {
+    "values": [
+      {"canal": "B2B", "participacao": 0.56, "rotulo": "B2B 56%"},
+      {"canal": "Direta", "participacao": 0.29, "rotulo": "Direta 29%"},
+      {"canal": "Self-serve", "participacao": 0.15, "rotulo": "Self 15%"}
+    ]
+  },
+  "encoding": {
+    "theta": {"field": "participacao", "type": "quantitative", "stack": true}
+  },
+  "layer": [
+    {
+      "mark": {"type": "arc", "innerRadius": 50, "outerRadius": 96},
+      "encoding": {
+        "color": {"field": "canal", "type": "nominal", "title": "Canal"}
+      }
+    },
+    {
+      "mark": {"type": "text", "radius": 126, "fontWeight": 600},
+      "encoding": {
+        "text": {"field": "rotulo", "type": "nominal"}
+      }
+    }
+  ]
+}

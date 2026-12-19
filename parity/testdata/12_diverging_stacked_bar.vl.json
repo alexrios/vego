@@ -1,0 +1,53 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 480,
+  "height": 210,
+  "title": {
+    "text": "Satisfação com deploy contínuo atingiu 74% de respostas positivas",
+    "subtitle": "Pesquisa trimestral de engenharia (escala Likert centrada no neutro, %). Fonte: eng.survey, 01/09/2026"
+  },
+  "data": {
+    "values": [
+      {"tema": "Deploy contínuo", "nivel": "Discordo muito", "inicio": -16, "fim": -10},
+      {"tema": "Deploy contínuo", "nivel": "Discordo", "inicio": -10, "fim": -5},
+      {"tema": "Deploy contínuo", "nivel": "Neutro", "inicio": -5, "fim": 5},
+      {"tema": "Deploy contínuo", "nivel": "Concordo", "inicio": 5, "fim": 45},
+      {"tema": "Deploy contínuo", "nivel": "Concordo muito", "inicio": 45, "fim": 79},
+      {"tema": "Observabilidade", "nivel": "Discordo muito", "inicio": -24, "fim": -14},
+      {"tema": "Observabilidade", "nivel": "Discordo", "inicio": -14, "fim": -6},
+      {"tema": "Observabilidade", "nivel": "Neutro", "inicio": -6, "fim": 6},
+      {"tema": "Observabilidade", "nivel": "Concordo", "inicio": 6, "fim": 42},
+      {"tema": "Observabilidade", "nivel": "Concordo muito", "inicio": 42, "fim": 64},
+      {"tema": "Documentação", "nivel": "Discordo muito", "inicio": -38, "fim": -22},
+      {"tema": "Documentação", "nivel": "Discordo", "inicio": -22, "fim": -8},
+      {"tema": "Documentação", "nivel": "Neutro", "inicio": -8, "fim": 8},
+      {"tema": "Documentação", "nivel": "Concordo", "inicio": 8, "fim": 34},
+      {"tema": "Documentação", "nivel": "Concordo muito", "inicio": 34, "fim": 46}
+    ]
+  },
+  "layer": [
+    {
+      "mark": "bar",
+      "encoding": {
+        "y": {"field": "tema", "type": "nominal", "axis": {"title": null}},
+        "x": {"field": "inicio", "type": "quantitative", "axis": {"title": "Participação centrada no neutro (%)", "format": ",.0f"}},
+        "x2": {"field": "fim"},
+        "color": {
+          "field": "nivel",
+          "type": "ordinal",
+          "title": "Resposta",
+          "scale": {
+            "domain": ["Discordo muito", "Discordo", "Neutro", "Concordo", "Concordo muito"],
+            "range": ["#D55E00", "#EBB194", "#E5E7EB", "#8BB8D9", "#0072B2"]
+          }
+        }
+      }
+    },
+    {
+      "mark": {"type": "rule", "color": "#475569", "strokeWidth": 1.2},
+      "encoding": {
+        "x": {"datum": 0}
+      }
+    }
+  ]
+}

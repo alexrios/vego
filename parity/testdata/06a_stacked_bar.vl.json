@@ -1,0 +1,27 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 460,
+  "height": 140,
+  "title": {
+    "text": "Parcerias B2B responderam por 56% da receita do trimestre",
+    "subtitle": "Participação por canal em Q3 2026 (%). Fonte: erp.revenue, 01/09/2026"
+  },
+  "data": {
+    "values": [
+      {"grupo": "Q3 2026", "canal": "Parcerias B2B", "participacao": 0.56},
+      {"grupo": "Q3 2026", "canal": "Venda direta", "participacao": 0.29},
+      {"grupo": "Q3 2026", "canal": "Autoatendimento", "participacao": 0.15}
+    ]
+  },
+  "mark": "bar",
+  "encoding": {
+    "y": {"field": "grupo", "type": "nominal", "axis": {"title": null}},
+    "x": {
+      "field": "participacao",
+      "type": "quantitative",
+      "stack": "normalize",
+      "axis": {"title": "Participação (%)", "format": ".0%"}
+    },
+    "color": {"field": "canal", "type": "nominal", "title": "Canal"}
+  }
+}
