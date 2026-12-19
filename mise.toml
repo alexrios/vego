@@ -8,14 +8,20 @@ dir = "{{config_root}}"
 run = "mkdir -p bin && CGO_ENABLED=0 go build -o bin/vego ./cmd/vego"
 
 [tasks.test]
-description = "Run unit and CLI tests with race detector (100% offline)"
+description = "Run unit and CLI tests (pure-Go and race detector, 100% offline)"
 dir = "{{config_root}}"
-run = "CGO_ENABLED=0 go test -race -count=1 ./..."
+run = '''
+CGO_ENABLED=0 go test -count=1 ./...
+go test -race -count=1 ./...
+'''
 
 [tasks."test:parity"]
 description = "Run the 22-spec Vega-Lite v5 parity corpus"
 dir = "{{config_root}}"
-run = "CGO_ENABLED=0 go test -tags parity -race -count=1 ./parity/..."
+run = '''
+CGO_ENABLED=0 go test -tags parity -count=1 ./parity/...
+go test -tags parity -race -count=1 ./parity/...
+'''
 
 [tasks.lint]
 description = "Check Go formatting and run go vet"
